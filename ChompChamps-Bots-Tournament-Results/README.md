@@ -17,10 +17,16 @@ Cada partida se almacena como una grabación de terminal generada mediante el co
 Para reproducir una partida, ejecutar el siguiente comando:
 
 ```bash
-perl -pe 'BEGIN {$|=1} if (/\e\[H/) { select undef,undef,undef,0.003 }' <match-file>
+tar -xOf ./<match-file>.tar.gz | perl -pe 'BEGIN {$|=1} if (/\e\[H/) { select undef,undef,undef,0.003 }'
 ```
 
-Reemplazar `<match-file>` por la ruta del archivo de la partida que se desea reproducir.
+Reemplazar `<match-file>` por la ruta del archivo de la partida que se desea reproducir, por ejemplo:
+
+```bash
+tar -xOf ./log-1VS1-G1-G11-22:50:29.646.tar.gz | perl -pe 'BEGIN {$|=1} if (/\e\[H/) { select undef,undef,undef,0.003 }'
+```
+
+La ruta debe comenzar por `./` para evitar que tar interprete que el archivo está en un host remoto. 
 
 El comando introduce una pequeña pausa entre las actualizaciones de pantalla, permitiendo seguir el desarrollo de la partida tal como ocurrió originalmente. El valor del retardo (`0.003`, expresado en segundos) se puede modificar para ajustar la velocidad de reproducción.
 
